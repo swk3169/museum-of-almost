@@ -1,0 +1,356 @@
+{
+  "museum": {
+    "title": "THE MUSEUM OF ALMOST",
+    "subtitle": "A finished, walkable museum about unfinished things",
+    "hook": "Walk in, lean close — and decide: finish it, or let it stay almost.",
+    "version": "0.1.0-prototype",
+    "introCredit": "Prototype v0.2 — the six hero sculptures are generated with Meshy 6 Lite (free plan, Image to 3D, untextured .glb) from hand-drawn reference images. Hall, shaders, sound and the last-piece animations are hand-written code. Sculptures generated with Meshy — CC BY 4.0 License.",
+    "footerCredit": "Sculptures generated with Meshy — CC BY 4.0 License"
+  },
+  "hall": {
+    "radius": 13,
+    "height": 7.6
+  },
+  "wall": {
+    "defaultLines": [
+      "I almost said yes.",
+      "Almost called my father.",
+      "I almost stayed.",
+      "Almost finished the song.",
+      "The letter sat in the drawer for nine years.",
+      "Almost learned to swim.",
+      "I almost told her the truth.",
+      "Almost opened the shop.",
+      "Almost went home.",
+      "One more page and it was done."
+    ]
+  },
+  "exhibits": [
+    {
+      "id": "crane",
+      "kind": "exhibit",
+      "number": "01",
+      "title": "The Crane That Almost Flew",
+      "almost": "One wing never left the flat sheet it was folded from.",
+      "story": "A thousand folds, and it stopped at the last one. The paper still remembers the crease it never made.",
+      "accent": "#f2d7a6",
+      "angleDeg": 140,
+      "radius": 7.0,
+      "focus": {
+        "distance": 2.8,
+        "height": 0.46
+      },
+      "sculpture": {
+        "builder": "crane",
+        "slot": "assets/meshy/01-crane.glb",
+        "glb": "assets/meshy/01-crane.glb",
+        "glbScale": 1.0,
+        "glbYawDeg": -36,
+        "plaster": { "color": "#e0d6c0", "roughness": 0.9, "metalness": 0.0, "envMapIntensity": 0.28 }
+      },
+      "variants": [
+        {
+          "id": "paper",
+          "label": "Fold the last wing",
+          "material": "Rice paper",
+          "swatch": "#f1e3c8",
+          "light": "#ffd9a8",
+          "note": "A quiet wing, the colour of an envelope."
+        },
+        {
+          "id": "gilt",
+          "label": "Gilt the last wing",
+          "material": "Gold leaf",
+          "swatch": "#e2ac55",
+          "light": "#ffbf5e",
+          "note": "It will never fly. It will catch every light."
+        }
+      ],
+      "credits": {
+        "human": "Origami geometry, crease material, completion choreography",
+        "ai": "Hero sculpt — Meshy 6 Lite, free plan · CC BY 4.0 (slot 01) · last-piece FX, shaders & code: AI-assisted"
+      },
+      "audio": {
+        "note": 523.25
+      }
+    },
+    {
+      "id": "bridge",
+      "kind": "exhibit",
+      "number": "02",
+      "title": "The Bridge That Almost Met",
+      "almost": "Two arches rose toward each other and stopped one keystone short.",
+      "story": "Every stone was cut, every angle measured. The one block that would have joined them was never quarried.",
+      "accent": "#b8c7ff",
+      "angleDeg": 200,
+      "radius": 7.8,
+      "focus": {
+        "distance": 2.45,
+        "height": 0.42
+      },
+      "sculpture": {
+        "builder": "bridge",
+        "slot": "assets/meshy/02-bridge.glb",
+        "glb": "assets/meshy/02-bridge.glb",
+        "glbScale": 1.0,
+        "glbYawDeg": 0,
+        "plaster": { "color": "#d8d2c4", "roughness": 0.88, "metalness": 0.0, "envMapIntensity": 0.3 }
+      },
+      "variants": [
+        {
+          "id": "marble",
+          "label": "Seal it in marble",
+          "material": "Marble",
+          "swatch": "#f0ebe0",
+          "light": "#ffe9c9",
+          "note": "White, weighty, final."
+        },
+        {
+          "id": "bronze",
+          "label": "Cast it in bronze",
+          "material": "Bronze",
+          "swatch": "#b07a3e",
+          "light": "#ffa24d",
+          "note": "A seam of warm metal holding the two halves together."
+        },
+        {
+          "id": "glass",
+          "label": "Cut it in glass",
+          "material": "Glass",
+          "swatch": "#8fd0ff",
+          "light": "#7fc8ff",
+          "note": "The only block in the bridge that lets the light through."
+        }
+      ],
+      "credits": {
+        "human": "Voussoir layout, stone tone variation, keystone drop choreography",
+        "ai": "Hero sculpt — Meshy 6 Lite, free plan · CC BY 4.0 (slot 02) · last-piece FX, shaders & code: AI-assisted"
+      },
+      "audio": {
+        "note": 392.0
+      }
+    },
+    {
+      "id": "candle",
+      "kind": "exhibit",
+      "number": "03",
+      "title": "The Candle That Almost Lit",
+      "almost": "A fresh wick, three centimetres short of a flame.",
+      "story": "The wax was poured in spring. The match was struck many times. It only ever needed one more second.",
+      "accent": "#ffb066",
+      "angleDeg": 255,
+      "radius": 8.3,
+      "focus": {
+        "distance": 1.95,
+        "height": 0.5
+      },
+      "sculpture": {
+        "builder": "candle",
+        "slot": "assets/meshy/03-candle.glb",
+        "glb": "assets/meshy/03-candle.glb",
+        "glbScale": 0.84,
+        "glbYawDeg": 0,
+        "plaster": { "color": "#e4dac4", "roughness": 0.72, "metalness": 0.0, "envMapIntensity": 0.32 }
+      },
+      "variants": [
+        {
+          "id": "warm",
+          "label": "Let it burn warm",
+          "material": "Amber flame",
+          "swatch": "#ff9a3c",
+          "light": "#ffa64d",
+          "note": "The colour of the last hour of a good evening."
+        },
+        {
+          "id": "azure",
+          "label": "Let it burn cold",
+          "material": "Blue flame",
+          "swatch": "#5c9aff",
+          "light": "#6fb0ff",
+          "note": "A flame for thinking, not for sleep."
+        }
+      ],
+      "credits": {
+        "human": "Lathe candlestick, wax drips, flame shader and flicker",
+        "ai": "Hero sculpt — Meshy 6 Lite, free plan · CC BY 4.0 (slot 03) · last-piece FX, shaders & code: AI-assisted"
+      },
+      "audio": {
+        "note": 440.0
+      }
+    },
+    {
+      "id": "vase",
+      "kind": "exhibit",
+      "number": "04",
+      "title": "The Vase That Almost Held Water",
+      "almost": "A hairline crack, and one droplet that never fell.",
+      "story": "It was thrown by a careful hand on an off day. The water was carried to it. The water stopped at the rim.",
+      "accent": "#9fd8ff",
+      "angleDeg": 310,
+      "radius": 8.6,
+      "focus": {
+        "distance": 1.85,
+        "height": 0.36
+      },
+      "sculpture": {
+        "builder": "vase",
+        "slot": "assets/meshy/04-vase.glb",
+        "glb": "assets/meshy/04-vase.glb",
+        "glbScale": 0.9,
+        "glbYawDeg": 0,
+        "plaster": { "color": "#e3ded4", "roughness": 0.58, "metalness": 0.0, "envMapIntensity": 0.36 }
+      },
+      "variants": [
+        {
+          "id": "water",
+          "label": "Fill it with water",
+          "material": "Still water",
+          "swatch": "#6fb6d8",
+          "light": "#9fd0ff",
+          "note": "It holds. Of course it holds."
+        },
+        {
+          "id": "kintsugi",
+          "label": "Mend it in gold",
+          "material": "Kintsugi lacquer",
+          "swatch": "#e2ac55",
+          "light": "#ffc46b",
+          "note": "The crack becomes the only part worth looking at."
+        }
+      ],
+      "credits": {
+        "human": "Porcelain lathe, crack drawing, kintsugi & water choreography",
+        "ai": "Hero sculpt — Meshy 6 Lite, free plan · CC BY 4.0 (slot 04) · last-piece FX, shaders & code: AI-assisted"
+      },
+      "audio": {
+        "note": 329.63
+      }
+    },
+    {
+      "id": "letter",
+      "kind": "exhibit",
+      "number": "05",
+      "title": "The Letter That Almost Left",
+      "almost": "A half-stuck stamp, and a paper plane frozen at ninety percent of its fold.",
+      "story": "It was written, folded, addressed and almost sent. The last crease is still waiting for a thumb.",
+      "accent": "#ff9b86",
+      "angleDeg": 5,
+      "radius": 8.3,
+      "focus": {
+        "distance": 2.05,
+        "height": 0.22
+      },
+      "sculpture": {
+        "builder": "letter",
+        "slot": "assets/meshy/05-letter.glb",
+        "glb": "assets/meshy/05-letter.glb",
+        "glbScale": 1.0,
+        "glbYawDeg": 0,
+        "plaster": { "color": "#ddd3bd", "roughness": 0.88, "metalness": 0.0, "envMapIntensity": 0.28 }
+      },
+      "variants": [
+        {
+          "id": "send",
+          "label": "Finish the fold — send it",
+          "material": "Paper plane",
+          "swatch": "#faf5e8",
+          "light": "#ffe0b0",
+          "note": "The last crease lets go, and it is gone."
+        },
+        {
+          "id": "seal",
+          "label": "Close the flap — seal it",
+          "material": "Wax seal",
+          "swatch": "#8e2b25",
+          "light": "#ff8a6a",
+          "note": "Some letters are finished by keeping them."
+        }
+      ],
+      "credits": {
+        "human": "Envelope construction, paper-plane fold rig, flight & wax choreography",
+        "ai": "Hero sculpt — Meshy 6 Lite, free plan · CC BY 4.0 (slot 05) · last-piece FX, shaders & code: AI-assisted"
+      },
+      "audio": {
+        "note": 587.33
+      }
+    },
+    {
+      "id": "mountain",
+      "kind": "exhibit",
+      "number": "06",
+      "title": "The Mountain That Almost Reached the Sky",
+      "almost": "Its last metre is still a rough grey mass of unmade stone.",
+      "story": "Nine hundred metres of it are finished. The summit was left as it fell — a lump that never decided what it wanted to be.",
+      "accent": "#dfe8ff",
+      "angleDeg": 60,
+      "radius": 7.8,
+      "focus": {
+        "distance": 2.35,
+        "height": 0.42
+      },
+      "sculpture": {
+        "builder": "mountain",
+        "slot": "assets/meshy/06-mountain.glb",
+        "glb": "assets/meshy/06-mountain.glb",
+        "glbScale": 1.0,
+        "glbYawDeg": 0,
+        "plaster": { "color": "#cfc9bd", "roughness": 0.93, "metalness": 0.0, "envMapIntensity": 0.26 }
+      },
+      "variants": [
+        {
+          "id": "snow",
+          "label": "Crown it with snow",
+          "material": "Summit snow",
+          "swatch": "#f4f7fc",
+          "light": "#cfe4ff",
+          "note": "The first thing the light touches at dawn."
+        },
+        {
+          "id": "marble",
+          "label": "Carve it in marble",
+          "material": "Polished marble",
+          "swatch": "#eee9dd",
+          "light": "#ffd9a0",
+          "note": "A summit that was always going to be a sculpture."
+        }
+      ],
+      "credits": {
+        "human": "Displaced rock geometry, rough-mass dissolve, summit choreography",
+        "ai": "Hero sculpt — Meshy 6 Lite, free plan · CC BY 4.0 (slot 06) · last-piece FX, shaders & code: AI-assisted"
+      },
+      "audio": {
+        "note": 261.63
+      }
+    },
+    {
+      "id": "yours",
+      "kind": "yours",
+      "number": "07",
+      "title": "The Thing You Almost Did",
+      "almost": "This plinth is reserved for the line you never wrote.",
+      "story": "Every visitor may engrave one sentence here — the thing they almost did. It stays on your screen, and it joins the Wall of Almosts.",
+      "accent": "#e2b266",
+      "angleDeg": 0,
+      "radius": 0,
+      "focus": {
+        "distance": 2.0,
+        "height": 0.34
+      },
+      "sculpture": {
+        "builder": "empty",
+        "slot": null,
+        "glb": null,
+        "glbScale": 1.0,
+        "glbYawDeg": 0
+      },
+      "variants": [],
+      "credits": {
+        "human": "Bronze plate, engraving layout — the sentence itself: you",
+        "ai": "Hero sculpt — not applicable · AI-assisted code"
+      },
+      "audio": {
+        "note": 349.23
+      }
+    }
+  ]
+}

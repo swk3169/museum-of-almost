@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>THE MUSEUM OF ALMOST</title>
+  <meta name="description" content="A finished, walkable museum about unfinished things. Walk in, lean close — and decide: finish it, or let it stay almost.">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+<div id="app">
+  <canvas id="stage" aria-label="THE MUSEUM OF ALMOST — a real-time 3D gallery"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="grain" aria-hidden="true"></div>
+
+  <!-- ======================= HUD ======================= -->
+  <header id="hud" class="hidden">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <div class="brand-text">
+        <span class="brand-title">THE MUSEUM OF ALMOST</span>
+        <span class="brand-sub">A finished, walkable museum about unfinished things</span>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-tour" class="pill" title="Cinematic auto-tour (T)"><span class="ico">▶</span> Auto-Tour</button>
+      <button id="btn-sound" class="pill icon-only" title="Sound on / off (M)" aria-label="Toggle sound">♪</button>
+      <button id="btn-leave" class="pill" title="Leave the museum">Leave</button>
+    </div>
+  </header>
+
+  <!-- ======================= DOCK ======================= -->
+  <footer id="dock" class="hidden">
+    <div id="walk-hint" class="hint">W A S D — walk &nbsp;·&nbsp; drag — look &nbsp;·&nbsp; click a plinth or press 1–7 — lean in &nbsp;·&nbsp; T — auto-tour</div>
+    <nav id="chips" aria-label="Exhibits"></nav>
+    <div id="progress-line"><span id="progress-text">0 of 6 completed</span></div>
+    <div id="credit-line">Sculptures generated with Meshy — CC BY 4.0 License</div>
+  </footer>
+
+  <!-- proximity card -->
+  <div id="near-card" class="hidden" role="button" tabindex="0">
+    <span id="near-num">01</span>
+    <span id="near-title">The Crane That Almost Flew</span>
+    <span class="near-cta">Lean in — <kbd>E</kbd> or click</span>
+  </div>
+
+  <!-- ======================= PLAQUE ======================= -->
+  <aside id="plaque" class="hidden" aria-live="polite">
+    <button id="plaque-close" class="plaque-close" aria-label="Step back (Esc)">×</button>
+    <div class="plaque-eyebrow">
+      <span id="plaque-num">01</span><span class="sep">/</span><span id="plaque-of">06</span>
+      <span id="plaque-status" class="status">UNFINISHED</span>
+    </div>
+    <h2 id="plaque-title"></h2>
+    <p id="plaque-almost" class="almost"></p>
+    <p id="plaque-story" class="story"></p>
+    <div id="plaque-actions"></div>
+    <div class="plaque-credits">
+      <div><span class="ck">HUMAN</span><span id="credit-human"></span></div>
+      <div><span class="ck">AI</span><span id="credit-ai"></span></div>
+    </div>
+  </aside>
+  <div id="focus-hint" class="hint hidden">drag — orbit &nbsp;·&nbsp; scroll — zoom &nbsp;·&nbsp; esc — step back</div>
+
+  <!-- ======================= TOUR ======================= -->
+  <div id="tour-bar" class="hidden">
+    <span class="tour-label">AUTO-TOUR</span>
+    <div class="tour-track"><div id="tour-fill"></div></div>
+    <span id="tour-time">0:00 / 0:48</span>
+    <button id="tour-skip" class="pill small">Skip · Esc</button>
+  </div>
+  <div id="tour-caption" class="hidden"></div>
+  <div id="tour-title" class="hidden"></div>
+
+  <!-- ======================= INTRO ======================= -->
+  <section id="intro">
+    <div class="intro-inner">
+      <div class="intro-kicker">Z-AXIS AWARDS 2027 &nbsp;·&nbsp; XR TRACK &nbsp;·&nbsp; PROTOTYPE</div>
+      <h1>THE MUSEUM<br><em>OF ALMOST</em></h1>
+      <p class="intro-sub">A finished, walkable museum about unfinished things.</p>
+      <p class="intro-hook">“Walk in, lean close — and decide: finish it, or let it stay almost.”</p>
+      <div class="intro-actions">
+        <button id="btn-enter" class="btn primary" disabled>Enter the Museum</button>
+        <button id="btn-tour-intro" class="btn ghost" disabled>▶&nbsp;&nbsp;48-second Auto-Tour</button>
+      </div>
+      <p class="intro-foot">Headphones recommended &nbsp;·&nbsp; WASD + mouse / touch &nbsp;·&nbsp; desktop Chrome, WebGL 2</p>
+      <p class="intro-credit" id="intro-credit"></p>
+      <p class="intro-credit meshy-credit" id="meshy-credit">Sculptures generated with Meshy — CC BY 4.0 License</p>
+    </div>
+    <div id="loading" class="loading"><span class="dot"></span><span id="loading-text">Preparing the gallery…</span></div>
+  </section>
+
+  <!-- ======================= ENDING ======================= -->
+  <section id="ending" class="hidden">
+    <div class="ending-inner">
+      <div class="ending-kicker" id="ending-kicker">ENDING A</div>
+      <h2 id="ending-title"></h2>
+      <p id="ending-quote"></p>
+      <ul id="ending-list"></ul>
+      <div class="ending-actions">
+        <button id="btn-ending-back" class="btn primary">Walk back in</button>
+        <button id="btn-ending-erase" class="btn ghost">Erase my choices</button>
+      </div>
+      <p class="ending-credit">Sculptures generated with Meshy — CC BY 4.0 License</p>
+    </div>
+  </section>
+
+  <!-- ======================= MISC ======================= -->
+  <div id="toast" class="hidden"></div>
+  <div id="fatal" class="hidden">
+    <div class="fatal-inner">
+      <h2>THE GALLERY COULD NOT OPEN</h2>
+      <p id="fatal-msg">This experience needs WebGL 2. Please try a recent desktop Chrome, Edge or Firefox with hardware acceleration enabled.</p>
+      <pre id="fatal-detail"></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Early error surface so a failed module load never leaves a blank page.
+  (function () {
+    function show(msg, detail) {
+      try {
+        var f = document.getElementById('fatal'); if (!f) return;
+        f.classList.remove('hidden');
+        if (msg) document.getElementById('fatal-msg').textContent = msg;
+        if (detail) document.getElementById('fatal-detail').textContent = detail;
+      } catch (e) {}
+    }
+    window.__museumFatal = show;
+    window.addEventListener('error', function (e) {
+      if (e && e.target && e.target.tagName === 'SCRIPT') {
+        show('A script failed to load.', (e.target.src || '') + ' — serve this folder over HTTP (python3 -m http.server).');
+      }
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) {
+      show('Something went wrong while opening the gallery.', String(e.reason && (e.reason.stack || e.reason.message) || e.reason));
+    });
+  })();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

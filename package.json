@@ -1,0 +1,11 @@
+{
+  "name": "museum-of-almost",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "THE MUSEUM OF ALMOST — a finished, walkable museum about unfinished things (Z-Axis Awards 2027, XR track). Zero-build Three.js prototype.",
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "check": "node --check src/main.js && node --check src/hall.js && node --check src/exhibitLoader.js && node --check src/controls.js && node --check src/ui.js && node --check src/audio.js && node --check src/state.js && node --check src/utils.js && node --check src/sculptures/index.js && node --check src/sculptures/crane.js && node --check src/sculptures/bridge.js && node --check src/sculptures/candle.js && node --check src/sculptures/vase.js && node --check src/sculptures/letter.js && node --check src/sculptures/mountain.js && node --check src/sculptures/plinthYours.js"
+  }
+}
